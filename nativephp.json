@@ -1,0 +1,8 @@
+{
+  "appId": "com.phpthinky.stkspiegelreloskop",
+  "name": "My Native App",
+  "window": {
+    "width": 1200,
+    "height": 800
+  }
+}
