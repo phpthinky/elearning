@@ -1,59 +1,134 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🌲 Spiegel Reloskop Interactive Desktop Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An offline-capable interactive learning and assessment system for forestry students, designed as a modern alternative to traditional slide presentations. This application focuses on the Spiegel Reloscope (Bitterlich Relascope) and provides guided instruction, multimedia content, and a built-in randomized exam with QR-based result verification.
 
-## About Laravel
+🎯 Purpose
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This system is developed to support classroom instruction by:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Replacing static presentations with interactive guided learning
+Providing self-paced topic exploration
+Enabling offline exam assessment
+Generating QR-based proof of completion for students
+🧩 Features
+📚 Interactive Learning Module
+Topic-based navigation (overview, history, parts, usage, etc.)
+Dynamic content rendering
+Integrated Text-to-Speech (TTS) narration
+Visual modes:
+Guide avatar
+Instrument viewer (rotating model)
+Embedded instructional videos
+🎓 Exam Module
+Student enters name before exam
+Fully randomized questions and answer choices
+Prevents predictable patterns and basic cheating
+Single-session exam flow (no reshuffling during attempt)
+📊 Scoring System
+Automatic evaluation after submission
+Displays:
+Score
+Total items
+Completion date
+🔳 QR Code Result System
+Generates a QR code after exam completion
+Encodes:
+Student name
+Score
+Total items
+Date
+Application identifier
+Secure signature (anti-tampering)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Example encoded data:
 
-## Learning Laravel
+{
+  "app": "SRD",
+  "name": "Juan Dela Cruz",
+  "score": 8,
+  "total": 10,
+  "date": "2026-04-22",
+  "sig": "hashed_signature"
+}
+🔐 Anti-Tampering Mechanism
+QR data includes a hashed signature (HMAC)
+Prevents manual editing of results
+Ensures integrity when presented to instructor
+💻 Offline Capability
+Fully functional without internet connection
+Designed for NativePHP Desktop (Electron)
+No external API dependencies
+🏗️ System Architecture
+Learning Module (Blade + JS)
+        ↓
+Exam Module (JS-driven)
+        ↓
+Randomization Engine
+        ↓
+Scoring Logic
+        ↓
+QR Generator (Signed Data)
+⚙️ Tech Stack
+Backend: Laravel
+Frontend: Blade + Vanilla JavaScript
+Desktop Runtime: NativePHP (Electron)
+Storage (optional): SQLite
+TTS: Browser SpeechSynthesis API
+📁 Project Structure (Simplified)
+app/
+ └── Http/Controllers/
+      └── ReloskopController.php
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+resources/
+ └── views/
+      └── reloskop/
+           └── index.blade.php
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+public/
+ └── assets/
+      ├── images
+      ├── videos
+      └── avatar
+🚀 Getting Started
+composer install
+npm install
 
-## Laravel Sponsors
+php artisan serve
+php artisan native:serve
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Open:
 
-### Premium Partners
+http://127.0.0.1:8000/reloskop
+🧠 Exam Logic Overview
+Questions are loaded from a predefined dataset
+Questions are shuffled once per session
+Choices are shuffled per question
+Answers are evaluated using a correct flag
+Results are locked after submission
+📌 Design Principles
+Offline-first
+Simple but effective anti-cheat
+Minimal dependencies
+Classroom-ready reliability
+Interactive over passive learning
+📖 Use Case
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Designed for:
 
-## Contributing
+Forestry instructors (e.g., UPLB)
+Classroom demonstrations
+Laboratory exercises
+Self-paced student review
+🔮 Future Improvements
+Instructor-side QR verifier tool
+Result export (PDF / CSV)
+Multi-topic expansion beyond reloscope
+User progress tracking
+React-based UI upgrade (optional)
+👨‍🏫 Author Notes
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+This system is intended as a teaching aid, not a high-security examination platform. The goal is to balance usability, interactivity, and basic integrity in an offline classroom environment.
 
-## Code of Conduct
+📜 License
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is for academic and educational use.
